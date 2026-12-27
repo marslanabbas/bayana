@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bayana — Free hall, marquee aur farmhouse booking diary</title>
+  <meta name="description" content="Free booking diary for marquees, banquet halls and farmhouses in Pakistan. No double booking, bayana (advance) and payments in one place, per-head quotes and receipts on WhatsApp, and a free-dates link for clients. No signup.">
+  <meta property="og:title" content="Bayana — booking diary, bina double booking">
+  <meta property="og:description" content="Date, slot aur hall ki booking, bayana ka hisaab, WhatsApp receipt. Free, no signup.">
+  <meta name="theme-color" content="#0b5d4b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b5d4b'/%3E%3Ctext x='16' y='22.5' font-family='Segoe UI,Arial' font-weight='800' font-size='19' fill='white' text-anchor='middle'%3EB%3C/text%3E%3Ccircle cx='25' cy='7' r='4' fill='%23e2b23c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top" id="top">
+    <div class="top-in">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">B<i></i></span>
+        <span class="brand-t"><span class="brand-n">Bayana</span><span class="brand-s" id="venueName">Booking diary</span></span>
+      </div>
+      <button type="button" class="icon-btn" id="openSettings" aria-label="Venue settings and backup">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="demoBar" class="demo-bar" hidden>
+    <span><b>Example marquee</b> chal rahi hai. Apni booking shuru karne se pehle saaf karein.</span>
+    <button type="button" class="btn sm ghost" id="clearDemo">Clear example</button>
+  </div>
+
+  <!-- First visit -->
+  <main id="welcome" class="welcome" hidden>
+    <div class="w-hero">
+      <span class="logo" aria-hidden="true">B<i></i></span>
+      <h1>Booking diary, <em>bina double booking</em></h1>
+      <p>Marquee, hall aur farmhouse ke liye. Date aur slot ek dafa book, dobara nahi. Bayana, baqi raqam aur WhatsApp receipt ek jagah.</p>
+    </div>
+    <div class="pick">
+      <button type="button" id="startHall"><span class="ic" aria-hidden="true">🏛️</span><b>Marquee / Hall</b><span>Lunch, Dinner, kai halls</span></button>
+      <button type="button" id="startFarm"><span class="ic" aria-hidden="true">🌳</span><b>Farmhouse</b><span>Din, raat ya poora din</span></button>
+    </div>
+    <button type="button" class="btn ghost full" id="tryDemo">Pehle example dekhein</button>
+    <ul class="feat">
+      <li><span class="n">1</span><span><b>Double booking namumkin</b>Jo hall, date aur time book ya hold hai, wahan doosri booking save hi nahi hoti.</span></li>
+      <li><span class="n">2</span><span><b>Bayana ka poora hisaab</b>Kul raqam, har payment, baqi. Har payment ke baad WhatsApp receipt.</span></li>
+      <li><span class="n">3</span><span><b>Free dates ka link</b>Instagram bio ya WhatsApp par lagayein. Client khud khaali tareekh dekh kar poochta hai.</span></li>
+    </ul>
+    <p class="foot">Free. No signup. Sara data sirf aap ke phone ke browser mein rehta hai.</p>
+  </main>
+
+  <!-- Owner app -->
+  <main id="app" class="wrap" hidden>
+    <section id="tab-cal">
+      <div class="warnbar" id="holdWarn" hidden></div>
+      <div class="hero" id="nextHero"></div>
+      <div class="daynav mt1">
+        <button type="button" class="icon-btn" id="mPrev" aria-label="Pichla mahina">‹</button>
+        <div class="d"><span id="mTitle"></span><span id="mSub"></span></div>
+        <button type="button" class="icon-btn" id="mNext" aria-label="Agla mahina">›</button>
+      </div>
+      <div class="mcal" id="mcal"></div>
+      <div class="legend"><span><i class="lc"></i>Booked</span><span><i class="lh"></i>Hold</span><span><i class="lf"></i>Khaali</span><span>Har patti = ek slot</span></div>
+      <div class="daypanel">
+        <div class="dp-h"><h3 id="dpTitle"></h3><button type="button" class="btn sm" id="dpAdd">+ Booking</button></div>
+        <div class="list" id="dpList"></div>
+      </div>
+      <div class="linkcard">
+        <b>Free dates ka link</b>
+        <p class="small mb6">Client ko khaali tareekhein dikhayein. Nayi booking ke baad dobara share karein (link mein us waqt ki dates hoti hain).</p>
+        <div class="row">
+          <button type="button" class="btn wa sm" id="avShare">WhatsApp par</button>
+          <button type="button" class="btn ghost sm" id="avCopy">Copy link</button>
+          <button type="button" class="btn ghost sm" id="avOpen">Dekhein</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-books" hidden>
+      <div class="toolbar">
+        <input type="search" class="search" id="bookSearch" placeholder="Naam ya event dhoondein" aria-label="Booking dhoondein">
+        <button type="button" class="btn" id="addBook">+ Booking</button>
+      </div>
+      <div class="filters" id="filters" role="toolbar" aria-label="Filter"></div>
+      <div id="bookList"></div>
+    </section>
+
+    <section id="tab-hisaab" hidden>
+      <div class="daynav">
+        <button type="button" class="icon-btn" id="hPrev" aria-label="Pichla mahina">‹</button>
+        <div class="d"><span id="hTitle"></span><span>Is mahine ke events</span></div>
+        <button type="button" class="icon-btn" id="hNext" aria-label="Agla mahina">›</button>
+      </div>
+      <div class="stats" id="hStats"></div>
+      <p class="small mb6" id="hCash"></p>
+      <div class="group-h"><span>Baqi raqam (sab events)</span><span id="hDueTot"></span></div>
+      <div id="dueList"></div>
+      <div class="row mt1"><button type="button" class="btn ghost sm" id="csvBtn">Sari bookings (CSV)</button></div>
+    </section>
+    <p class="foot">Bayana · free · data sirf is phone par. Backup Settings mein.</p>
+  </main>
+
+  <nav class="tabs" id="tabs" hidden>
+    <div class="tabs-in" role="tablist">
+      <button type="button" class="tab" role="tab" data-tab="cal" aria-selected="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendar</button>
+      <button type="button" class="tab" role="tab" data-tab="books" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Bookings</button>
+      <button type="button" class="tab" role="tab" data-tab="hisaab" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>Hisaab</button>
+    </div>
+  </nav>
+
+  <!-- Client's free-dates page (from #a=) -->
+  <main id="avail" class="avpage" hidden>
+    <div class="bp">
+      <div class="av-top"><div class="shop" id="avShop"></div><div class="m" id="avSub"></div></div>
+      <div class="av-card">
+        <div class="daynav tight">
+          <button type="button" class="icon-btn" id="avPrev" aria-label="Pichla mahina">‹</button>
+          <div class="d"><span id="avMonth"></span><span>Khaali tareekh par tap karein</span></div>
+          <button type="button" class="icon-btn" id="avNext" aria-label="Agla mahina">›</button>
+        </div>
+        <div class="mcal" id="avCal"></div>
+        <div class="legend"><span><i class="lc"></i>Khaali slot</span><span><i class="lf"></i>Book</span></div>
+        <div id="avDay"></div>
+      </div>
+      <p class="bp-foot">Yeh calendar <b id="avShop2"></b> ne Bayana se share kiya hai.<br><a href="./">Apni venue ki booking bhi free rakhein →</a></p>
+    </div>
+  </main>
+  <main id="badLink" class="welcome" hidden>
+    <div class="w-hero"><span class="logo" aria-hidden="true">B<i></i></span><h1>Yeh link kharab hai</h1><p>Link poora copy nahi hua. Venue se dobara link mangwa lein.</p></div>
+    <a class="btn full" href="./">Bayana kholein</a>
+  </main>
+
+  <!-- Settings -->
+  <dialog id="dlgSet" aria-labelledby="setT">
+    <form class="dlg" id="setForm" novalidate>
+      <div class="dlg-h"><h2 id="setT">Venue ki settings</h2><button type="button" class="icon-btn x" data-close aria-label="Band karein">✕</button></div>
+      <div class="dlg-b">
+        <div class="seg mb">
+          <label><input type="radio" name="kind" value="marquee"><span>🏛️ Marquee<small>banquet / shaadi hall</small></span></label>
+          <label><input type="radio" name="kind" value="farmhouse"><span>🌳 Farmhouse<small>din / raat</small></span></label>
+        </div>
+        <label class="field"><span>Venue ka naam</span><input id="vName" maxlength="50" placeholder="Royal Marquee"><em class="err" id="eVName"></em></label>
+        <div class="grid2">
+          <label class="field"><span>WhatsApp number</span><input id="vPhone" inputmode="tel" placeholder="03XX XXXXXXX"><em class="err" id="eVPhone"></em></label>
+          <label class="field"><span>Aam kiraya (Rs)</span><input id="vRent" inputmode="numeric" placeholder="50000"><em class="err" id="eVRent"></em></label>
+        </div>
+        <p class="help small mb6">Number free-dates link par client ke WhatsApp button ke liye hai.</p>
+        <div class="sec-t">Halls / jagah</div>
+        <div id="hallRows"></div>
+        <button type="button" class="btn ghost sm" id="addHall">+ Hall</button>
+        <div class="sec-t">Time slots</div>
+        <div id="slotRows"></div>
+        <button type="button" class="btn ghost sm" id="addSlot">+ Slot</button>
+        <div class="sec-t">Menu (per head, optional)</div>
+        <div id="menuRows"></div>
+        <button type="button" class="btn ghost sm" id="addMenu">+ Menu</button>
+        <div id="setMore">
+          <div class="sec-t">Backup</div>
+          <p class="small mb6" id="backupInfo"></p>
+          <div class="row">
+            <button type="button" class="btn ghost sm" id="doBackup">Backup download</button>
+            <label class="btn ghost sm" for="restoreFile">Backup wapas lagayein</label>
+            <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+          </div>
+          <div class="sec-t">Khatra</div>
+          <button type="button" class="btn danger sm" id="wipe">Sara data mita dein</button>
+        </div>
+      </div>
+      <div class="dlg-f"><button type="submit" class="btn">Save</button></div>
+    </form>
+  </dialog>
+
+  <!-- Add / edit booking -->
+  <dialog id="dlgBook" aria-labelledby="bookT">
+    <form class="dlg" id="bookForm" novalidate>
+      <div class="dlg-h"><h2 id="bookT">Nayi booking</h2><button type="button" class="icon-btn x" data-close aria-label="Band karein">✕</button></div>
+      <div class="dlg-b">
+        <div class="clash" id="eClash" role="alert"></div>
+        <div class="grid2">
+          <label class="field"><span>Tareekh</span><input type="date" id="bDate"><em class="err" id="eBDate"></em></label>
+          <label class="field"><span>Time</span><select id="bSlot"></select><em class="err" id="eBSlot"></em></label>
+        </div>
+        <label class="field" id="hallField"><span>Hall</span><select id="bHall"></select><em class="err" id="eBHall"></em></label>
+        <div class="grid2">
+          <label class="field"><span>Client ka naam</span><input id="bClient" maxlength="50" placeholder="Ahmed Raza"><em class="err" id="eBClient"></em></label>
+          <label class="field"><span>WhatsApp (optional)</span><input id="bPhone" inputmode="tel" placeholder="03XX XXXXXXX"><em class="err" id="eBPhone"></em></label>
+        </div>
+        <div class="field"><span>Event</span><div class="chipset" id="bEvents"></div></div>
+        <div class="grid2">
+          <label class="field"><span>Mehmaan</span><input id="bGuests" inputmode="numeric" placeholder="300"><em class="err" id="eBGuests"></em></label>
+          <label class="field"><span>Kiraya (Rs)</span><input id="bRent" inputmode="numeric"><em class="err" id="eBRent"></em></label>
+        </div>
+        <div class="grid2">
+          <label class="field"><span>Menu</span><select id="bMenu"></select></label>
+          <label class="field"><span>Per head (Rs)</span><input id="bPerHead" inputmode="numeric" placeholder="0"><em class="err" id="eBPerHead"></em></label>
+        </div>
+        <div class="field"><span>Extras (decor, DJ, stage…)</span><div id="extraRows"></div><button type="button" class="btn ghost sm" id="addExtra">+ Extra</button></div>
+        <label class="field"><span>Discount (Rs)</span><input id="bDiscount" inputmode="numeric" placeholder="0"><em class="err" id="eBDiscount"></em></label>
+        <div class="totalbox" id="bTotal"></div>
+        <div class="seg mb">
+          <label><input type="radio" name="bstatus" value="confirmed"><span>Pakki<small>bayana mil gaya / tay</small></span></label>
+          <label><input type="radio" name="bstatus" value="hold"><span>Hold<small>soch rahe hain</small></span></label>
+        </div>
+        <label class="field" id="holdField"><span>Hold kab tak?</span><input type="date" id="bHoldTill"><em class="err" id="eBHoldTill"></em><span class="help">Is ke baad yaad dilaya jayega ke date chhor dein ya pakki karein.</span></label>
+        <label class="field"><span>Note (optional)</span><input id="bNote" maxlength="200" placeholder="Stage par phool, 2 generator"></label>
+        <label class="field" id="firstPayField"><span>Abhi bayana liya? (Rs, optional)</span><input id="bFirstPay" inputmode="numeric" placeholder="0"></label>
+      </div>
+      <div class="dlg-f"><button type="button" class="btn ghost" id="bQuote">Quote WhatsApp</button><button type="submit" class="btn">Save</button></div>
+    </form>
+  </dialog>
+
+  <!-- Booking detail -->
+  <dialog id="dlgView" aria-labelledby="viewT">
+    <div class="dlg">
+      <div class="dlg-h"><h2 id="viewT"></h2><button type="button" class="btn ghost sm" id="vEdit">Edit</button><button type="button" class="icon-btn x" data-close aria-label="Band karein">✕</button></div>
+      <div class="dlg-b">
+        <p class="small mb6" id="vMeta"></p>
+        <div class="sum" id="vSum"></div>
+        <div class="pays" id="vPays"></div>
+        <div class="row mt1" id="vStatus"></div>
+      </div>
+      <div class="dlg-f">
+        <button type="button" class="btn ghost" id="vPay">Payment li</button>
+        <button type="button" class="btn wa" id="vSend">Receipt WhatsApp</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Payment -->
+  <dialog id="dlgPay" aria-labelledby="payT">
+    <form class="dlg" id="payForm" novalidate>
+      <div class="dlg-h"><h2 id="payT">Payment li</h2><button type="button" class="icon-btn x" data-close aria-label="Band karein">✕</button></div>
+      <div class="dlg-b">
+        <p class="small mb6" id="payInfo"></p>
+        <label class="field"><span>Raqam (Rs)</span><input id="pAmt" inputmode="numeric"><em class="err" id="ePAmt"></em></label>
+        <div class="grid2">
+          <label class="field"><span>Tareekh</span><input type="date" id="pDate"><em class="err" id="ePDate"></em></label>
+          <label class="field"><span>Note (optional)</span><input id="pNote" maxlength="60" placeholder="Cash / JazzCash"></label>
+        </div>
+      </div>
+      <div class="dlg-f"><button type="submit" class="btn">Save + receipt</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
